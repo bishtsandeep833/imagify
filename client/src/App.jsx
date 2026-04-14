@@ -1,5 +1,6 @@
 import React from 'react'
 import { Routes, Route } from 'react-router-dom'
+import { ToastContainer } from 'react-toastify';
 
 import Home from './pages/Home'
 import Result from './pages/Result'
@@ -19,6 +20,7 @@ const App = () => {
     min-h-screen bg-linear-to-b from-teal-100 
     to-orange-70'>
 
+    <ToastContainer position='bottom-right'/>
     <Navbar/>
     {showLogin && <Login/>}
       <Routes> 
