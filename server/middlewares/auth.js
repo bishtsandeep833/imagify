@@ -5,22 +5,22 @@ const userAuth = async (req, res, next) => {
     const {token} = req.headers;
 
     if(!token){
-        return res.json ({sucess: false, message: 'Not authorized. Login Again'});
+        return res.json ({success: false, message: 'Not authorized. Login Again'});
     }
-
+    
     try {
         const tokenDecode = jwt.verify(token, process.env.JWT_SECRET);
 
-        if(tokenDecode){
+        if(tokenDecode.id){
             req.body.userId = tokenDecode.id;
         }else{
-            return res.json ({sucess: false, message: 'Not authorized. Login Again'});
+            return res.json ({success: false, message: 'Not authorized. Login Again'});
         }
         
         next();
 
     } catch (error) {
-        res.json({sucess: false, message: error.message});
+        res.json({success: false, message: error.message});
     }
 }
 

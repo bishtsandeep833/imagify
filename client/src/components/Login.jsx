@@ -25,7 +25,7 @@ const Login = () => {
               if(data.success){
                 setToken(data.token)
                 setUser(data.user)
-                localStorage.getItem('token', data.token)
+                localStorage.setItem('token', data.token)
                 setShowLogin(false)
               }else{
                 toast.error(data.message)
@@ -37,7 +37,7 @@ const Login = () => {
               if(data.success){
                 setToken(data.token)
                 setUser(data.user)
-                localStorage.getItem('token', data.token)
+                localStorage.setItem('token', data.token)
                 setShowLogin(false)
               }else{
                 toast.error(data.message)
@@ -98,7 +98,7 @@ const Login = () => {
                 cursor-pointer'>Forget password?</p>
 
                 <button className='bg-blue-600 w-full text-white py-2
-                rounded-full cursor-pointer'>{state === 'Login' ? 'Login' : 'Create account'}</button>
+                rounded-full cursor-pointer'>{ state === 'Login' ? 'Login' : 'Create account'}</button>
 
                 {state === 'Login' ? <p className='mt-5 text-center'>Don't have an account?
                      <span className='text-blue-600 cursor-pointer'

@@ -1,5 +1,5 @@
 import userModel from "../models/userModel.js"
-import formData from 'form-data'
+import FormData from 'form-data'
 import axios from "axios"
 
 export const generateImage = async( req, res ) => {
@@ -10,11 +10,11 @@ export const generateImage = async( req, res ) => {
         const user = await userModel.findById(userId)
 
         if(!user || !prompt){
-            return res.json({sucess: false, message: 'Missing details'})
+            return res.json({success: false, message: 'Missing details'})
         }
 
         if(user.creditBalance === 0 || userModel.creditBalance < 0){
-            return res.json ({sucess: false, message: 'Not enough credits',
+            return res.json ({success: false, message: 'Not enough credits',
                 creditBalance: user.creditBalance
             })
         }
@@ -35,13 +35,13 @@ export const generateImage = async( req, res ) => {
         await userModel.findByIdAndUpdate(user._Id, {
             creditBalance: user.creditBalance - 1
         })
-        res.json({sucess: true, message: 'Image generated successfully', 
+        res.json({success: true, message: 'Image generated successfully', 
             creditBalance: user.creditBalance - 1, resultImage
         })
 
 
     } catch (error) {
         console.log(error.message)
-        res.json({sucess: false, message: error.message})
+        res.json({success: false, message: error.message})
     }
 }
